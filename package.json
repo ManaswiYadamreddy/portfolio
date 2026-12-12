@@ -5,23 +5,19 @@
   "license": "MIT",
   "repository": "git://github.com/ManaswiYadamreddy/portfolio.git",
   "description": "Manaswi Yadamreddy's Portfolio",
-  "author": "Manaswi Yadamreddy <manaswiy@bu.edu>",
- "scripts": {
-  "dev": "next dev",
-  "build": "next build",
-  "start": "next start",
-
-  "export": "next export -o docs",
-  "deploy": "npm run build && npm run export",
-
-  "lint": "eslint .",
-  "fix": "eslint --fix .",
-  "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
-  "check-packages": "yarn clean && yarn compile && yarn test && yarn lint"
-},
-
+  "author": "Manaswi Yadamreddy <manaswiy03@gmail.com>",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "export": "next export -o docs",
+    "deploy": "npm run build && npm run export",
+    "lint": "eslint .",
+    "fix": "eslint --fix .",
+    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
+    "check-packages": "yarn clean && yarn compile && yarn test && yarn lint"
+  },
   "dependencies": {
-    "codewonders-helpers": "^1.1.0",
     "framer-motion": "^10.12.12",
     "next": "13.4.2",
     "next-page-transitions": "^1.0.0-beta.2",
@@ -30,7 +26,6 @@
     "react-dom": "18.2.0",
     "react-ga": "^2.7.0",
     "react-helmet": "^5.2.1",
-    "react-progressive-image": "^0.6.0",
     "scoutbar": "^1.1.9",
     "styled-components": "^4.4.1",
     "url-loader": "^2.2.0"

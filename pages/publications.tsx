@@ -14,7 +14,14 @@ import { getTransitions } from '../components/Utils';
 
 const SELF = 'Manaswi Yadamreddy';
 
-const publications = [
+const publications: {
+  title: string;
+  authors: string[];
+  venue: string;
+  year?: string;
+  status: string;
+  summary?: string;
+}[] = [
   {
     title:
       'Making Sense of Touch from the Child’s View for Contrastive Learning',
@@ -40,6 +47,14 @@ const publications = [
     status: 'Accepted',
     summary:
       'A dataset and contrastive learning study on infant egocentric touch, filtering noisy frame-caption pairs from a 264K-clip corpus to prepare clean data for multimodal pretraining.',
+  },
+  {
+    title:
+      'Beyond Graft Survival: A Multimodal Approach to Assessing Cardiac Allograft Preservation and Function Following Prolonged Static Cold Storage',
+    authors: ['A. Habertheuer', '…', 'Manaswi Yadamreddy', 'et al.'],
+    venue: 'American Surgical Association',
+    year: '2027',
+    status: 'Submitted',
   },
   {
     title:
@@ -104,7 +119,7 @@ const Publications = () => {
                     {pub.year ? `, ${pub.year}` : ''}
                   </PubVenue>
 
-                  <PubSummary>{pub.summary}</PubSummary>
+                  {pub.summary && <PubSummary>{pub.summary}</PubSummary>}
                 </ItemBody>
               </PublicationItem>
             ))}
@@ -113,8 +128,8 @@ const Publications = () => {
       </PageSection>
 
       <PageWrapper>
-        <FooterLink goto="/projects" className="mt-3 mb-5">
-          View My Projects
+        <FooterLink goto="/resume" className="mt-3 mb-5">
+          View My Resume
         </FooterLink>
         <br />
       </PageWrapper>

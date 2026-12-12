@@ -148,7 +148,6 @@ export default class MyDocument extends Document {
             href="https://fonts.googleapis.com/css?family=Abril+Fatface&display=swap"
           />
           <link rel="preconnect" href="https://fonts.gstatic.com" />
-          <link rel="preconnect" href="https://i.ibb.co/" />
           <style
             // eslint-disable-next-line react/no-danger
             dangerouslySetInnerHTML={{

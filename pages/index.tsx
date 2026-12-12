@@ -2,10 +2,8 @@
 /*                            External Dependencies                           */
 /* -------------------------------------------------------------------------- */
 
-import React, { useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import Link from 'next/link';
-import { arrayRandomItem } from 'codewonders-helpers';
 import { motion } from 'framer-motion';
 
 /* -------------------------- Internal Dependencies ------------------------- */
@@ -16,31 +14,43 @@ import FooterLink from '../components/Footer';
 import { getTransitions } from '../components/Utils';
 
 const Home = () => {
-  const [color] = useState(arrayRandomItem(['#37609c', '#34c759', '#5856d6']));
-
   return (
     <Layout>
-      <PageSection color={color}>
+      <PageSection>
         <PageWrapper>
-          <article>
-            <motion.h1
-              data-text="Manaswi Yadamreddy"
-              className="intro__text"
-              {...getTransitions(0.1)}
-            >
-              <mark className="mark">Manaswi Yadamreddy</mark>
-            </motion.h1>
-            <motion.p {...getTransitions(0.3)}>
-              {' '}
-              I’m currently a Master’s student in Artificial Intelligence at 
-              Boston University, with a background in Engineering Physics from IIT Guwahati. 
-              I love working on real-world AI problems and finding creative ways to apply 
-              machine learning to complex challenges. I’m especially drawn to projects 
-              that have real impact, whether it’s in healthcare, accessibility, or 
-              just making everyday systems smarter. I'm always curious, always learning, 
-              and always up for a challenge.
-            </motion.p>
-          </article>
+          <HeroLayout>
+            <article>
+              <motion.h1
+                data-text="Manaswi Yadamreddy"
+                className="intro__text"
+                {...getTransitions(0.1)}
+              >
+                <mark className="mark">Manaswi Yadamreddy</mark>
+              </motion.h1>
+              <motion.p {...getTransitions(0.3)}>
+                I’m a Master’s student in Artificial Intelligence at Boston
+                University, with a B.Tech in Engineering Physics from IIT
+                Guwahati. I’m currently a Graduate Research Assistant in the
+                Nezami Lab at Brigham and Women’s Hospital, Harvard Medical
+                School, where I train diffusion models for echocardiography and
+                build an agentic AI system for patient-specific aortic valve
+                simulation. My work spans medical imaging, retrieval-augmented
+                generation, and LLM agents, and I love applying machine
+                learning to real-world problems with real impact.
+              </motion.p>
+            </article>
+
+            {/* Placeholder photo slot: kept isolated for a later design pass. */}
+            <HeroPhoto {...getTransitions(0.5)}>
+              <img
+                src="/images/manaswi-avatar.jpg"
+                alt="Portrait of Manaswi Yadamreddy"
+                width={600}
+                height={600}
+                loading="eager"
+              />
+            </HeroPhoto>
+          </HeroLayout>
 
           <br />
           <motion.div {...getTransitions(0.7)}>
@@ -53,6 +63,44 @@ const Home = () => {
     </Layout>
   );
 };
+
+const HeroLayout = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+
+  article {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  @media (max-width: 989px) {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+`;
+
+const HeroPhoto = styled(motion.figure)`
+  flex: 0 0 auto;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--timeline);
+  }
+
+  @media (max-width: 989px) {
+    img {
+      width: 160px;
+      height: 160px;
+    }
+  }
+`;
 
 const PageSection = styled.div`
   min-height: calc(100vh - 39vh);
@@ -236,18 +284,6 @@ const PageSection = styled.div`
       text-transform: uppercase;
     }
   }
-  /* button {
-    font-size: var(--font-sm);
-    background: var(--button-index);
-    border: none;
-    border-radius: 5px;
-    transition: all 0.4s ease;
-    padding: 1px 12px;
-    &:hover {
-      background: ${(props) => props.color};
-      color: #fff;
-    }
-  } */
   @media (max-width: 585px) {
     margin: 3rem 0;
     display: block;

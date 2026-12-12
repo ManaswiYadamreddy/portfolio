@@ -18,8 +18,34 @@ const Contact = () => {
           <h1 className="intro__text">Contact.</h1>
           <article>
             <p>
-              Shoot me an email directly on{' '}
-              <b>manaswiy@bu.edu</b>
+              Shoot me an email directly at{' '}
+              <b>
+                <a href="mailto:manaswiy03@gmail.com">manaswiy03@gmail.com</a>
+              </b>{' '}
+              or call <b><a href="tel:+18572655085">+1 (857) 265-5085</a></b>.
+            </p>
+            <p>
+              Find me on{' '}
+              <b>
+                <a
+                  href="https://www.linkedin.com/in/manaswiy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </b>{' '}
+              and{' '}
+              <b>
+                <a
+                  href="https://github.com/ManaswiYadamreddy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </b>
+              .
             </p>
           </article>
           <br />

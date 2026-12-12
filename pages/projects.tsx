@@ -11,92 +11,12 @@ import { motion } from 'framer-motion';
 import Layout, { PageWrapper } from '../components/Layout';
 import FooterLink from '../components/Footer';
 import { getTransitions } from '../components/Utils';
+import PROJECTS_DATA from '../components/AppData/projects';
 
 /* ---------------------------- Image Dependency ---------------------------- */
 import { Github } from '../components/Icons';
 
-const projects = [
-  {
-    title: 'CRAFT: Conditioned Region-Aware Face Restoration',
-    context: 'CS 585, Boston University',
-    date: 'Jan 2026 - May 2026',
-    description: [
-      'Replaced the flat VQ codebook of the one-step diffusion restorer OSDFace with a hierarchical region-aware quantizer that parses faces with BiSeNet and quantizes each region against its own three-level residual codebook.',
-      'Cut FID by roughly 30% on synthetic CelebA and real-world LFW benchmarks at under 5% added inference cost, and validated the learned codes through region-level code-swap interventions.',
-    ],
-    github: 'https://github.com/ManaswiYadamreddy/CRAFT',
-    tech: ['PyTorch', 'Diffusion', 'BiSeNet', 'Residual VQ', 'CelebA', 'LFW'],
-  },
-  {
-    title: 'Faithfulness Probes for Summarization',
-    context: 'CS 505, Boston University',
-    date: 'Jan 2026 - May 2026',
-    description: [
-      'Extended the Lookback Lens hallucination detector with per-token attention, entropy, and logit features from LLaMA-2-7B-Chat, replacing span-level averaging with 1D-CNN and BiLSTM temporal probes.',
-      'Raised detection AUROC from 0.833 to 0.885 on AggreFact, with cross-domain transfer measured on XSum and NQ-Open.',
-    ],
-    github:
-      'https://github.com/hannasamuel20/Faithfulness-Probes-for-Summarization',
-    tech: [
-      'PyTorch',
-      'LLaMA-2',
-      'Hallucination Detection',
-      'BiLSTM',
-      '1D-CNN',
-    ],
-  },
-  {
-    title: 'MedVisionCLIP: Prompt-Driven Medical Segmentation',
-    context: 'Bachelor Thesis, under Dr. Debanga Raj Neog, MFSDSAI, IIT Guwahati',
-    date: 'Jul 2024 - May 2025',
-    description: [
-      'Engineered a dual-branch vision-language model with frequency-aware spatial refinement for prompt-driven medical segmentation.',
-      'Improved IoU from 0.490 to 0.882 and Dice from 0.505 to 0.923 over the CLIPSeg baseline on ETIS polyps.',
-    ],
-    tech: [
-      'PyTorch',
-      'Transformers',
-      'Vision-Language',
-      'Segmentation',
-      'Wavelet-inspired features',
-    ],
-  },
-  {
-    title: 'Boston Bus Equity',
-    context: 'CAS CS 506, Boston University',
-    date: 'Sep 2025 - Dec 2025',
-    description: [
-      'Analyzed MBTA bus performance to identify service equity gaps by correlating historical ridership and reliability with community demographics.',
-      'Prototyped time-series and tree-based models to forecast delays and isolate drivers of poor reliability for underserved neighborhoods.',
-    ],
-    github:
-      'https://github.com/Chava-Sai/Boston-Bus-Equity-CS506-Final-Project',
-    tech: ['Python', 'Pandas', 'Scikit-learn', 'Time-series', 'Data Viz'],
-  },
-  {
-    title: 'Automated ECG Interpretation',
-    context: 'Independent project',
-    date: 'Feb 2024 - Apr 2024',
-    description: [
-      'Digitized ECG paper records into time-series signals using an OpenCV pipeline with thresholding and contrast enhancement.',
-      'Trained a hybrid CNN-LSTM on PTB-XL, reaching roughly 98.87% accuracy on cardiac abnormality classification.',
-    ],
-    github: 'https://github.com/ManaswiYadamreddy/Automated-ECG-Interpretation',
-    tech: ['TensorFlow', 'Keras', 'OpenCV', 'CNN', 'LSTM'],
-  },
-  {
-    title: 'Synthetic Image Generation Using GANs',
-    context: 'Independent project',
-    date: 'Jul 2023',
-    description: [
-      'Implemented DCGAN, Conditional GAN, and WGAN in TensorFlow and Keras for data augmentation on limited datasets.',
-      'Used SSIM and PSNR to compare fidelity and selected DCGAN for its stronger feature realism in this setting.',
-    ],
-    github:
-      'https://github.com/ManaswiYadamreddy/Generating-Synthetic-Images-Using-GANs',
-    tech: ['TensorFlow', 'Keras', 'GANs', 'SSIM', 'PSNR'],
-  },
-];
+const projects = PROJECTS_DATA;
 
 const Projects = () => {
   return (
@@ -121,21 +41,24 @@ const Projects = () => {
                   </ProjectTitle>
                   <ProjectContext>{project.context}</ProjectContext>
                   <ProjectDate>{project.date}</ProjectDate>
-                  {project.github && (
-                    <GithubLink
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
-                      title="View on GitHub"
-                    >
-                      <Github />
-                      <span>GitHub</span>
-                      <Arrow className="arrow" aria-hidden="true">
-                        ↗
-                      </Arrow>
-                    </GithubLink>
-                  )}
+                  <LinkList>
+                    {project.links.map((link) => (
+                      <GithubLink
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title}: ${link.label}`}
+                        title={link.label}
+                      >
+                        {link.label === 'GitHub' && <Github />}
+                        <span>{link.label}</span>
+                        <Arrow className="arrow" aria-hidden="true">
+                          ↗
+                        </Arrow>
+                      </GithubLink>
+                    ))}
+                  </LinkList>
                   <TechList className="p-tech">
                     {project.tech.map((t) => (
                       <span key={t}>{t}</span>
@@ -144,9 +67,12 @@ const Projects = () => {
                 </RowMeta>
 
                 <RowBody>
-                  {project.description.map((line, idx) => (
-                    <p key={idx}>{line}</p>
-                  ))}
+                  <p className="overview">{project.overview}</p>
+                  <ul>
+                    {project.description.map((line, idx) => (
+                      <li key={idx}>{line}</li>
+                    ))}
+                  </ul>
                 </RowBody>
               </ProjectRow>
             ))}
@@ -261,8 +187,30 @@ const RowMeta = styled.div`
   min-width: 0;
 `;
 
+const LinkList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+`;
+
 const RowBody = styled.div`
   min-width: 0;
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  li {
+    font-size: calc(var(--font-sm) + 0.4px);
+    margin: 0 0 0.6rem;
+    line-height: 1.9;
+    color: var(--article-color) !important;
+  }
+
+  p.overview {
+    color: var(--cw) !important;
+  }
 
   p {
     font-size: calc(var(--font-sm) + 0.4px);

@@ -137,18 +137,17 @@ const Navbar = () => {
                 </li>
 
                 <li className="nav-item hover__bottom">
-                  <a
-                    href="https://drive.google.com/file/d/1vQ_9JdNo6_vMfNh1x6fpGZ3fV-zQ94sO/view?usp=sharing"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/resume"
+                    activeClassName="is-active"
                     className="nav-link"
                     id="cardHover"
-                    aria-label="Open Resume"
-                    title="Resume"
                     onClick={closeShow}
+                    aria-label="Go To Resume Page"
+                    title="Resume"
                   >
                     Resume
-                  </a>
+                  </Link>
                 </li>
                 <li className="nav-item hover__bottom">
                   <Link

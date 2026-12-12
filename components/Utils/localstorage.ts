@@ -1,4 +1,4 @@
-const STATE = 'CODE_WONDERS';
+const STATE = 'MANASWI_PORTFOLIO_THEME';
 export const loadState = () => {
   try {
     const serializedState = localStorage.getItem(STATE);

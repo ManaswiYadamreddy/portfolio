@@ -20,15 +20,14 @@ const Education = () => {
             {/* ===================== */}
             <EducationCard className="bu">
               <CardContent>
-                <CardDate>Sep 2025 - Dec 2026 (Expected)</CardDate>
+                <CardDate>Sep 2025 - Dec 2026</CardDate>
                 <CardTitle>
                   M.S., Artificial Intelligence · Boston University
                 </CardTitle>
                 <CardMeta>GPA: 3.86 · Boston, MA</CardMeta>
                 <CardDescription>
-                  Relevant Coursework: Deep Learning, Machine Learning, Image
-                  &amp; Video Computing, Natural Language Processing, Agentic
-                  AI.
+                  Coursework: Deep Learning, Machine Learning, Computer
+                  Vision, Natural Language Processing, Agentic AI.
                 </CardDescription>
               </CardContent>
             </EducationCard>
@@ -40,11 +39,11 @@ const Education = () => {
               <CardContent>
                 <CardDate>Jul 2021 - May 2025</CardDate>
                 <CardTitle>
-                  B.Tech, Engineering Physics · IIT Guwahati
+                  B.Tech, Engineering Physics · Indian Institute of Technology Guwahati
                 </CardTitle>
                 <CardMeta>Guwahati, India</CardMeta>
                 <CardDescription>
-                  Relevant Coursework: Data Structures and Algorithms, Operating
+                  Coursework: Data Structures and Algorithms, Operating
                   Systems, Database Management Systems, Recommendation Systems.
                 </CardDescription>
               </CardContent>

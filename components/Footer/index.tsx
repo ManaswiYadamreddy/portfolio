@@ -7,15 +7,7 @@ import styled from 'styled-components';
 
 /* -------------------------- Image Dependecy -------------------------- */
 
-import {
-  IconRight,
-  Twitter,
-  Facebook,
-  Linkedin,
-  Github,
-  Instagram,
-  Dribble,
-} from '../Icons';
+import { IconRight, Linkedin, Github } from '../Icons';
 import { Email, Phone } from '../Icons';
 
 /* ---------------------------- Style Dependency ---------------------------- */
@@ -62,7 +54,7 @@ const FooterLink: React.FC<IFooterLink &
           <Github />
         </a>
 
-        <a href="mailto:manaswiy@bu.edu" title="Email Manaswi">
+        <a href="mailto:manaswiy03@gmail.com" title="Email Manaswi">
           <Email />
         </a>
 
